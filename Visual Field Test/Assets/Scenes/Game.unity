@@ -298,8 +298,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45d78cd852f6a254b96b0edf6d669aca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  oldImage: {fileID: 223434636}
-  newImage: {fileID: 21300000, guid: 1caf37629d5e986458a2ec904effcb04, type: 3}
+  oldImage: {fileID: 150717369}
+  newImage: {fileID: 21300000, guid: b4f5423a4168348b5933a0dce273d237, type: 3}
 --- !u!114 &150717372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,6 +419,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6a8861cd03fe441db9687e9667d1c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animalPrefabs:
+  - {fileID: 223434634}
+  - {fileID: 223434634}
+  - {fileID: 223434634}
+  - {fileID: 223434634}
+  - {fileID: 223434634}
 --- !u!50 &223434639
 Rigidbody2D:
   serializedVersion: 4
