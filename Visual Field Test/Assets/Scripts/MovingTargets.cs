@@ -32,6 +32,7 @@ public class MovingTargets : MonoBehaviour
         //     Destroy(gameObject); 
         // } 
 
+
     }  
 
      void RandomBalloon() { 
@@ -41,8 +42,4 @@ public class MovingTargets : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter(Collider other) { 
-        Destroy(gameObject); 
-        Destroy(other.gameObject); 
-    } 
 }

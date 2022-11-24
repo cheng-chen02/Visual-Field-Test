@@ -246,7 +246,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -19}
-  m_SizeDelta: {x: 153.56, y: 274.07}
+  m_SizeDelta: {x: 283, y: 241}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &150717369
 MonoBehaviour:
@@ -268,7 +268,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 67631275cb5d5f84c8fbca868f6a3278, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 727e72b71bbe53b4284bbaadd58e31da, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -341,8 +341,7 @@ GameObject:
   - component: {fileID: 223434637}
   - component: {fileID: 223434636}
   - component: {fileID: 223434638}
-  - component: {fileID: 223434640}
-  - component: {fileID: 223434641}
+  - component: {fileID: 223434639}
   m_Layer: 5
   m_Name: Balloon
   m_TagString: Untagged
@@ -368,7 +367,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -1196, y: 760}
-  m_SizeDelta: {x: 153.56, y: 274.07}
+  m_SizeDelta: {x: 283, y: 241}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &223434636
 MonoBehaviour:
@@ -390,7 +389,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 67631275cb5d5f84c8fbca868f6a3278, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 727e72b71bbe53b4284bbaadd58e31da, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -420,12 +419,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6a8861cd03fe441db9687e9667d1c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  balloonPrefabs:
-  - {fileID: 223434634}
-  - {fileID: 223434634}
-  - {fileID: 223434634}
-  - {fileID: 223434634}
---- !u!114 &223434640
+  balloonPrefabs: []
+  flag: 0
+--- !u!114 &223434639
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -439,19 +435,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oldImage: {fileID: 223434636}
   newImage: {fileID: 21300000, guid: b4f5423a4168348b5933a0dce273d237, type: 3}
---- !u!65 &223434641
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 223434634}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &251394378
 GameObject:
   m_ObjectHideFlags: 0

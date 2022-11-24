@@ -8,9 +8,6 @@ public class FixationTarget : MonoBehaviour
     
     public Image oldImage;
     public Sprite newImage; 
-    private Rigidbody rb; 
-    public float speed = 1.0f; 
-    public float posobject; 
 
     // Start is called before the first frame update
     void Start()
@@ -26,7 +23,6 @@ public class FixationTarget : MonoBehaviour
            oldImage.sprite=newImage; 
        } 
 
-    }
+    } 
     
-    }
-
+} 
