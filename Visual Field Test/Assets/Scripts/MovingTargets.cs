@@ -18,11 +18,7 @@ public class MovingTargets : MonoBehaviour
     }
     private void Update()
     {
-        transform.position = Vector3.Lerp(transform.position, screenCenter, 0.003f); 
-
-        // if () { 
-        //     Destroy(gameObject); 
-        // } 
+        transform.position = Vector3.Lerp(transform.position, screenCenter, 0.002f); 
 
     }  
 
@@ -31,11 +27,6 @@ public class MovingTargets : MonoBehaviour
         int balloonIndex = Random.Range(0, balloonPrefabs.Length); 
         Instantiate(balloonPrefabs[balloonIndex], screenCenter, balloonPrefabs[balloonIndex].transform.rotation); 
 
-    } 
-
-    private void OnTriggerEnter(Collider other) { 
-        Destroy(gameObject); 
-        Destroy(other.gameObject); 
     } 
 
 }
