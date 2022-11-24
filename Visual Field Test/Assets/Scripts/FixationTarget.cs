@@ -5,21 +5,29 @@ using UnityEngine.UI;
 
 public class FixationTarget : MonoBehaviour
 {
+    
     public Image oldImage;
-    public Sprite newImage;
+    public Sprite newImage; 
+    private Rigidbody rb; 
+    public float speed = 1.0f; 
+    public float posobject; 
+
     // Start is called before the first frame update
     void Start()
     {
-        
-       
+    
     }
 
     // Update is called once per frame
     void Update()
-    {
-       if (Input.GetKeyDown(KeyCode.Space)){
+    { 
+
+       if (Input.GetKeyDown(KeyCode.Space)){ 
+
            oldImage.sprite=newImage; 
-        } 
+
+       } 
+
     }
     
     }

@@ -5,35 +5,37 @@ using UnityEngine;
 public class MovingTargets : MonoBehaviour
 {
 
-    public GameObject[] balloonPrefabs; 
-    private float balloonRangeX = 30.0f; 
-    private float balloonPosY = -30.0f; 
-    private float balloonDelay = 2.0f; 
-    private float balloonInterval = 1.5f;  
+    public GameObject[] balloonPrefabs;  
+    private Vector3 screenCenter; 
+    private float startDelay = 2.0f; 
+    private float spawnInterval = 1.5f; 
 
     // Start is called before the first frame update
-    private Rigidbody2D rb;
-    private void Awake(){
-        rb= GetComponent<Rigidbody2D>(); 
-        //InvokeRepeating method will keep calling our LaunchBalloon method starting at 2 seconds every 1.5 seconds 
-        InvokeRepeating("LaunchBalloon", balloonDelay, balloonInterval);   
-
+    void Start()
+    {
+        screenCenter = new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0); 
+        InvokeRepeating("RandomBalloon", startDelay, spawnInterval); 
     }
-    private void FixedUpdate(){
-        rb.velocity= new Vector2(30f,-30f); 
-        // if (Input.GetKeyDown(KeyCode.Space)){
-        //    Destroy(gameObject); 
-        // }   
-    } 
+    private void Update()
+    {
+        transform.position = Vector3.Lerp(transform.position, screenCenter, 0.003f); 
 
-    //method that launches a random balloon 
-    void LaunchBalloon() { 
+        // if () { 
+        //     Destroy(gameObject); 
+        // } 
+
+    }  
+
+    void RandomBalloon() { 
 
         int balloonIndex = Random.Range(0, balloonPrefabs.Length); 
-        Vector3 balloonPos = new Vector3(Random.Range(-balloonRangeX, balloonRangeX), 0, balloonPosY); 
-            
-        //Instantiate(balloonPrefabs[balloonIndex], balloonPos, balloonPrefabs[balloonIndex].transform.rotation); 
-    
+        Instantiate(balloonPrefabs[balloonIndex], screenCenter, balloonPrefabs[balloonIndex].transform.rotation); 
+
+    } 
+
+    private void OnTriggerEnter(Collider other) { 
+        Destroy(gameObject); 
+        Destroy(other.gameObject); 
     } 
 
 }
