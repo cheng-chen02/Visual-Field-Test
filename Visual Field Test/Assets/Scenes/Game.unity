@@ -300,7 +300,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oldImage: {fileID: 150717369}
   newImage: {fileID: 21300000, guid: b4f5423a4168348b5933a0dce273d237, type: 3}
-  startFixation: {fileID: 0}
+  startFixation: {fileID: 150717365}
+  spaceCheck: 0
 --- !u!114 &150717372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423,7 +424,10 @@ MonoBehaviour:
   other: {fileID: 223434634}
   balloonPrefabs: []
   pop: 0
+  oldImage: {fileID: 223434636}
+  newImage: {fileID: 21300000, guid: b4f5423a4168348b5933a0dce273d237, type: 3}
   flag: 0
+  spaceCheck: 0
 --- !u!114 &223434639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,6 +443,7 @@ MonoBehaviour:
   oldImage: {fileID: 223434636}
   newImage: {fileID: 21300000, guid: b4f5423a4168348b5933a0dce273d237, type: 3}
   startFixation: {fileID: 0}
+  spaceCheck: 0
 --- !u!1 &251394378
 GameObject:
   m_ObjectHideFlags: 0
