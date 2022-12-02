@@ -72,7 +72,6 @@ public class MovingTargets : MonoBehaviour
 
     }  
 
-   
      void RandomBalloon() { 
 
         int balloonIndex = Random.Range(0, balloonPrefabs.Length); 
