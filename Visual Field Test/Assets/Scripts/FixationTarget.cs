@@ -38,9 +38,6 @@ public class FixationTarget : MonoBehaviour
     } 
     }
 
-    
-
-
     // private void popped(){
     //     instance=this;
     // }
