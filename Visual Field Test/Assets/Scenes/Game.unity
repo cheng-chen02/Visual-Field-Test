@@ -399,7 +399,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   serializedVersion: 2
   m_Size: {x: 19.12582, y: 32.079998}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 10
 --- !u!114 &1103407894
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -525,7 +525,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   serializedVersion: 2
   m_Size: {x: 19.12582, y: 32.079998}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 10
 --- !u!114 &1131746047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -651,7 +651,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   serializedVersion: 2
   m_Size: {x: 19.12582, y: 32.079998}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 10
 --- !u!114 &1506187145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -777,7 +777,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   serializedVersion: 2
   m_Size: {x: 19.12582, y: 32.079998}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 10
 --- !u!114 &1620198542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1014,7 +1014,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   serializedVersion: 2
   m_Size: {x: 19.12582, y: 32.079998}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 10
 --- !u!114 &1893257000
 MonoBehaviour:
   m_ObjectHideFlags: 0
