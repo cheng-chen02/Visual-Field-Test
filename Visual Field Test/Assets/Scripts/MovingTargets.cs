@@ -25,12 +25,34 @@ public class MovingTargets : MonoBehaviour
         }
     }
 
-
+    //this method will delete all other balloons and spawn image on the balloon you clicked
     void OnMouseDown()
     {
+        GameObject[] balloons;
+        balloons = GameObject.FindGameObjectsWithTag("Balloon");
         Move = false;
+        distance();
+        gameObject.tag = "Clicked";
+        foreach(GameObject b in balloons)
+        {
+            if(!(b.tag == "Clicked"))
+            Destroy(b);
+        }
         gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint;
-        
+    }
+    // This method will return the distance of the clicked balloon relative to centre
+    void distance() {
+ 
+        Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
+        Plane plane = new Plane (Vector3.forward, transform.position);
+        float dist = 0;
+ 
+        if (plane.Raycast(ray, out dist)) {
+            Vector3 pos = ray.GetPoint(dist);
+            Debug.Log (pos);
+            float distance = Vector2.Distance (this.transform.position, pos);
+            Debug.Log (distance);
+        }
     }
 
 }
