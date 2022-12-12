@@ -19,7 +19,7 @@ public class MovingTargets : MonoBehaviour
     }
 
     private void Update()
-    {
+    {   //only move if balloon is not clicked
         if (Move == true){
             transform.position = Vector3.Lerp(transform.position, m_pos, 0.003f);
         }
@@ -29,17 +29,24 @@ public class MovingTargets : MonoBehaviour
     void OnMouseDown()
     {   //create an array to hold the balloon objects
         GameObject[] balloons;
+        //load the array with the tagged objects(Balloon)
         balloons = GameObject.FindGameObjectsWithTag("Balloon");
+        //set move to false to stop object from moving to center
         Move = false;
+        //get the distance when clicked, returns the clicked balloons distance in console
         distance();
+        //change the clicked objects tag so it doesnt get destroyed
         gameObject.tag = "Clicked";
+        //destroy all objects with balloon tag
         foreach(GameObject b in balloons)
-        {
+        {   //if tag is clicked, dont destroy
             if(!(b.tag == "Clicked"))
             Destroy(b);
         }
+        //spawn the garfield
         gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint;
     }
+
     // This method will return the distance of the clicked balloon relative to centre
     void distance() {
  
