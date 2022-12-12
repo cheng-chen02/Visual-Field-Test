@@ -27,7 +27,7 @@ public class MovingTargets : MonoBehaviour
 
     //this method will delete all other balloons and spawn image on the balloon you clicked
     void OnMouseDown()
-    {
+    {   //create an array to hold the balloon objects
         GameObject[] balloons;
         balloons = GameObject.FindGameObjectsWithTag("Balloon");
         Move = false;
