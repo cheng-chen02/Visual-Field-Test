@@ -5,6 +5,8 @@ using UnityEngine.UI;
 public class MovingTargets : MonoBehaviour
 {
     private Vector3 m_pos;
+    public Sprite newFixPoint;
+    public bool Move = true;
 
     // Start is called before the first frame update
     void Start()
@@ -18,7 +20,17 @@ public class MovingTargets : MonoBehaviour
 
     private void Update()
     {
-        transform.position = Vector3.Lerp(transform.position, m_pos, 0.003f);
+        if (Move == true){
+            transform.position = Vector3.Lerp(transform.position, m_pos, 0.003f);
+        }
+    }
+
+
+    void OnMouseDown()
+    {
+        Move = false;
+        gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint;
+        
     }
 
 }

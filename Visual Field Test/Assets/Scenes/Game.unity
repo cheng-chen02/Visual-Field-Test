@@ -220,7 +220,6 @@ GameObject:
   - component: {fileID: 959623358}
   - component: {fileID: 959623357}
   - component: {fileID: 959623356}
-  - component: {fileID: 959623355}
   - component: {fileID: 959623359}
   m_Layer: 0
   m_Name: test
@@ -229,19 +228,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &959623355
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 959623354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a496e974f20da54c86f585c64a15d15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  newFixPoint: {fileID: 21300000, guid: 1caf37629d5e986458a2ec904effcb04, type: 3}
 --- !u!61 &959623356
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -347,6 +333,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6a8861cd03fe441db9687e9667d1c9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  newFixPoint: {fileID: 21300000, guid: 1caf37629d5e986458a2ec904effcb04, type: 3}
+  Move: 1
 --- !u!1 &1889841528
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,7 +346,6 @@ GameObject:
   - component: {fileID: 1889841532}
   - component: {fileID: 1889841531}
   - component: {fileID: 1889841530}
-  - component: {fileID: 1889841529}
   m_Layer: 0
   m_Name: Fixation Point
   m_TagString: Untagged
@@ -366,19 +353,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1889841529
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1889841528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a496e974f20da54c86f585c64a15d15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  newFixPoint: {fileID: 21300000, guid: 1caf37629d5e986458a2ec904effcb04, type: 3}
 --- !u!61 &1889841530
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -396,7 +370,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19.12582, y: 32.079998}
+    oldSize: {x: 14.04, y: 15.62}
     newSize: {x: 19.12582, y: 32.079998}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -446,7 +420,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 67631275cb5d5f84c8fbca868f6a3278, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1caf37629d5e986458a2ec904effcb04, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
