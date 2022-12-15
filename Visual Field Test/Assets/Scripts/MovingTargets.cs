@@ -7,7 +7,7 @@ public class MovingTargets : MonoBehaviour
     private Vector3 m_pos;
     public Sprite newFixPoint;
     public bool Move = true;
-
+    public float speed = 0.003f;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,10 +21,13 @@ public class MovingTargets : MonoBehaviour
     private void Update()
     {   //only move if balloon is not clicked
         if (Move == true){
-            transform.position = Vector3.Lerp(transform.position, m_pos, 0.003f);
+            transform.position = Vector3.Lerp(transform.position, m_pos, speed);
         }
     }
-
+    public void setSpeed(float s)
+    {
+        speed = s;
+    }
     //this method will delete all other balloons and spawn image on the balloon you clicked
     void OnMouseDown()
     {   //create an array to hold the balloon objects
