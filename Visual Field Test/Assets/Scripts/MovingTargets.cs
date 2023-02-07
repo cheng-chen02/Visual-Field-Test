@@ -20,8 +20,13 @@ public class MovingTargets : MonoBehaviour
 
     private void Update()
     {   //only move if balloon is not clicked
+        //balloons move towards fixation point
+        GameObject fixpoint = GameObject.FindGameObjectWithTag("Fixation Point");
+        
+        Vector3 fixpointpos = fixpoint.transform.position;
+        
         if (Move == true){
-            transform.position = Vector3.Lerp(transform.position, m_pos, speed);
+            transform.position = Vector3.Lerp(transform.position, fixpointpos, speed);
         }
     }
     public void setSpeed(float s)
@@ -29,27 +34,49 @@ public class MovingTargets : MonoBehaviour
         speed = s;
     }
     //this method will delete all other balloons and spawn image on the balloon you clicked
-    void OnMouseDown()
+    Vector3 OnMouseDown()
     {   //create an array to hold the balloon objects
         GameObject[] balloons;
-        //load the array with the tagged objects(Balloon)
+        //create an array of fixation point objects
+        GameObject[] fix;
+        //load the array with the tagged objects(Balloon) and (Fixation Point)
         balloons = GameObject.FindGameObjectsWithTag("Balloon");
+        fix = GameObject.FindGameObjectsWithTag("Fixation Point");
         //set move to false to stop object from moving to center
         Move = false;
         //get the distance when clicked, returns the clicked balloons distance in console
         distance();
+        //delete previous fixation point
+        foreach(GameObject f in fix)
+        {   //if tag is clicked, dont destroy
+            if((f.tag == "Fixation Point"))
+            Destroy(f);
+        }
         //change the clicked objects tag so it doesnt get destroyed
-        gameObject.tag = "Clicked";
+        gameObject.tag = "Fixation Point";
         //destroy all objects with balloon tag
         foreach(GameObject b in balloons)
         {   //if tag is clicked, dont destroy
-            if(!(b.tag == "Clicked"))
+            if(!(b.tag == "Fixation Point"))
             Destroy(b);
         }
         //spawn the garfield
         gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint;
+        return getCoordinates();
     }
-
+    Vector3 getCoordinates()
+    {
+        Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
+        Plane plane = new Plane (Vector3.forward, transform.position);
+        float dist = 0;
+        Vector3 pos = new Vector3(Screen.width / 2f, Screen.height / 2f, Camera.main.nearClipPlane);
+        
+         
+        if (plane.Raycast(ray, out dist)) {
+            pos = ray.GetPoint(dist);
+        }
+        return pos;
+    }
     // This method will return the distance of the clicked balloon relative to centre
     void distance() {
  
