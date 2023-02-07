@@ -18,7 +18,7 @@ public class MovingTargets : MonoBehaviour
 
     }
 
-    private void Update()
+    private void FixedUpdate()
     {   //only move if balloon is not clicked
         //balloons move towards fixation point
         GameObject fixpoint = GameObject.FindGameObjectWithTag("Fixation Point");
@@ -34,7 +34,7 @@ public class MovingTargets : MonoBehaviour
         speed = s;
     }
     //this method will delete all other balloons and spawn image on the balloon you clicked
-    Vector3 OnMouseDown()
+    void OnMouseDown()
     {   //create an array to hold the balloon objects
         GameObject[] balloons;
         //create an array of fixation point objects
@@ -62,21 +62,33 @@ public class MovingTargets : MonoBehaviour
         }
         //spawn the garfield
         gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint;
-        return getCoordinates();
+        spawnBalloons();
     }
-    Vector3 getCoordinates()
+    void spawnBalloons()
     {
-        Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
-        Plane plane = new Plane (Vector3.forward, transform.position);
-        float dist = 0;
-        Vector3 pos = new Vector3(Screen.width / 2f, Screen.height / 2f, Camera.main.nearClipPlane);
-        
-         
-        if (plane.Raycast(ray, out dist)) {
-            pos = ray.GetPoint(dist);
-        }
-        return pos;
+        GameObject balloon1 = new GameObject();
+        GameObject balloon2 = new GameObject();
+        GameObject balloon3 = new GameObject();
+        GameObject balloon4 = new GameObject();
+        GameObject balloon5 = new GameObject();
+        GameObject balloon6 = new GameObject();
+        /*GameObject[] spawnballoons;
+        for(int i = 0; i < 6; i++)
+        {
+            spawnballoons[i] = new GameObject();
+            spawnballoons[i].tag == "Balloon";
+        }*/
+        balloon1.transform.position = new Vector3(0,11,10);
+        balloon2.transform.position = new Vector3(11,11,10);
+        balloon3.transform.position = new Vector3(11,-11,10);
+        balloon4.transform.position = new Vector3(0,12,10);
+        balloon5.transform.position = new Vector3(-11,-11,10);
+        balloon6.transform.position = new Vector3(-11,11,10);
+
     }
+
+
+
     // This method will return the distance of the clicked balloon relative to centre
     void distance() {
  
