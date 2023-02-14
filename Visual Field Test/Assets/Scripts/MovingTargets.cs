@@ -8,6 +8,15 @@ public class MovingTargets : MonoBehaviour
     public Sprite newFixPoint;
     public bool Move = true;
     public float speed = 0.003f;
+
+    // Initialising the initial positions of all the balloons
+    Vector3 posB1 = new Vector3(-110,55,0);
+    Vector3 posB2 = new Vector3(110,55,10);
+    Vector3 posB3 = new Vector3(0,55,10);
+    Vector3 posB4 = new Vector3(-110,-55,10);
+    Vector3 posB5 = new Vector3(-110,-55,10);
+    Vector3 posB6 = new Vector3(0,-55,10);
+
     // Start is called before the first frame update
     void Start()
     {
@@ -15,7 +24,6 @@ public class MovingTargets : MonoBehaviour
 
         m_pos = Camera.main.ScreenToWorldPoint(m_center);
         m_pos.z = 0f;
-
     }
 
     private void FixedUpdate()
@@ -29,41 +37,48 @@ public class MovingTargets : MonoBehaviour
             transform.position = Vector3.Lerp(transform.position, fixpointpos, speed);
         }
     }
-    public void setSpeed(float s)
-    {
-        speed = s;
-    }
-    //this method will delete all other balloons and spawn image on the balloon you clicked
+
+    // This method will delete a clicked balloon, and turn it into a new fixation point. It also moves
+    // all the other balloons back to their initial position
     void OnMouseDown()
-    {   //create an array to hold the balloon objects
-        GameObject[] balloons;
-        //create an array of fixation point objects
-        GameObject[] fix;
-        //load the array with the tagged objects(Balloon) and (Fixation Point)
-        balloons = GameObject.FindGameObjectsWithTag("Balloon");
-        fix = GameObject.FindGameObjectsWithTag("Fixation Point");
-        //set move to false to stop object from moving to center
-        Move = false;
-        //get the distance when clicked, returns the clicked balloons distance in console
-        distance();
-        //delete previous fixation point
-        foreach(GameObject f in fix)
-        {   //if tag is clicked, dont destroy
-            if((f.tag == "Fixation Point"))
-            Destroy(f);
+    {   // Create an array to hold all of the objects that currentl exist
+        GameObject[] obs = (GameObject[]) UnityEngine.Object.FindObjectsOfType(typeof(GameObject));
+        
+        Move = false; // Set move to false to stop object from moving to center
+        distance(); // Get the distance when clicked, returns the clicked balloons distance in console
+
+        // Make sure if user clicks fixation point, it does not get destroyed
+        if(gameObject.tag == "Fixation Point")
+            return;
+
+        // Delete the previous fixation point
+        foreach(GameObject ob in obs)
+        {
+            if(ob.tag == "Fixation Point")
+                Destroy(ob);
         }
-        //change the clicked objects tag so it doesnt get destroyed
-        gameObject.tag = "Fixation Point";
-        //destroy all objects with balloon tag
-        foreach(GameObject b in balloons)
-        {   //if tag is clicked, dont destroy
-            if(!(b.tag == "Fixation Point"))
-            Destroy(b);
+
+        gameObject.tag = "Fixation Point"; // Change the clicked balloon's tag, so it becomes the new fixation point
+        gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint; // Change the clicked balloon's sprite to the fixation point sprite
+
+        // Move the balloons back to their initial positions
+        foreach(GameObject ob in obs)
+        {
+            if(ob.tag == "b1")
+                ob.transform.position = posB1;
+            else if(ob.tag == "b2")
+                ob.transform.position = posB2;
+            else if(ob.tag == "b3")
+                ob.transform.position = posB3;
+            else if(ob.tag == "b4")
+                ob.transform.position = posB4;
+            else if(ob.tag == "b5")
+                ob.transform.position = posB5;
+            else if(ob.tag == "b6")
+                ob.transform.position = posB6;
         }
-        //spawn the garfield
-        gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint;
-        spawnBalloons();
     }
+
     void spawnBalloons()
     {
         GameObject balloon1 = new GameObject();
@@ -84,10 +99,8 @@ public class MovingTargets : MonoBehaviour
         balloon4.transform.position = new Vector3(0,12,10);
         balloon5.transform.position = new Vector3(-11,-11,10);
         balloon6.transform.position = new Vector3(-11,11,10);
-
+        
     }
-
-
 
     // This method will return the distance of the clicked balloon relative to centre
     void distance() {

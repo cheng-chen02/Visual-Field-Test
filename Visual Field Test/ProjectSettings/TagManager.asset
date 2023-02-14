@@ -6,6 +6,12 @@ TagManager:
   tags:
   - Balloon
   - Fixation Point
+  - b1
+  - b2
+  - b3
+  - b4
+  - b5
+  - b6
   layers:
   - Default
   - TransparentFX
