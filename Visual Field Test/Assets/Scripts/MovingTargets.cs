@@ -25,10 +25,7 @@ public class MovingTargets : MonoBehaviour
             timer+=Time.deltaTime;
         }
     }
-    public void setSpeed(float s)
-    {
-        speed = s;
-    }
+
     //this method will delete all other balloons and spawn image on the balloon you clicked
     void OnMouseDown()
     {   //create an array to hold the balloon objects
