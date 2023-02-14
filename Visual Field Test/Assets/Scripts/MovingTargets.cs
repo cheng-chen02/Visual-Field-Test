@@ -7,7 +7,7 @@ public class MovingTargets : MonoBehaviour
     private Vector3 m_pos;
     public Sprite newFixPoint;
     public bool Move = true;
-    public float speed = 0.003f;
+    public float timer = 0;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,7 +21,8 @@ public class MovingTargets : MonoBehaviour
     private void Update()
     {   //only move if balloon is not clicked
         if (Move == true){
-            transform.position = Vector3.Lerp(transform.position, m_pos, speed);
+            transform.position = Vector3.Lerp(transform.position, m_pos, timer/5000);
+            timer+=Time.deltaTime;
         }
     }
     public void setSpeed(float s)
