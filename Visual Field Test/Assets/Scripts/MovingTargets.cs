@@ -87,6 +87,10 @@ public class MovingTargets : MonoBehaviour
         GameObject balloon4 = new GameObject();
         GameObject balloon5 = new GameObject();
         GameObject balloon6 = new GameObject();
+        //private Sprite img;
+        //balloon1.AddComponent(typeof(Image));
+        //img = Resources.Load<Sprite>("Assets/Resources/balloon photo");
+        //balloon1.GetComponent<Image>().sprite = img;
         /*GameObject[] spawnballoons;
         for(int i = 0; i < 6; i++)
         {
