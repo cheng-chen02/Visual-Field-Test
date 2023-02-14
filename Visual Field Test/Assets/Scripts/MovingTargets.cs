@@ -22,16 +22,13 @@ public class MovingTargets : MonoBehaviour
     {   //only move if balloon is not clicked
         //balloons move towards fixation point
         GameObject fixpoint = GameObject.FindGameObjectWithTag("Fixation Point");
-        `
+        
         Vector3 fixpointpos = fixpoint.transform.position;
         
         if (Move == true){
-<<<<<<< HEAD
-            
-
             transform.position = Vector3.Lerp(transform.position, m_pos, timer/5000);
             timer+=Time.deltaTime;
->>>>>>> cdf91d2e1a9e2e9f299243d4614b796beb944b12
+
         }
     }
 
