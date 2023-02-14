@@ -7,8 +7,8 @@ public class MovingTargets : MonoBehaviour
     private Vector3 m_pos;
     public Sprite newFixPoint;
     public bool Move = true;
-    public float speed = 0.003f;
-
+    //counter for amount of balloons popped
+    public int popCounter = 0;
     // Initialising the initial positions of all the balloons
     Vector3 posB1 = new Vector3(-110,55,0);
     Vector3 posB2 = new Vector3(0,55,10);
@@ -34,7 +34,8 @@ public class MovingTargets : MonoBehaviour
         Vector3 fixpointpos = fixpoint.transform.position;
         
         if (Move == true){
-            transform.position = Vector3.Lerp(transform.position, fixpointpos, speed);
+            float s = 0.002f;
+            transform.position = Vector3.Lerp(transform.position, fixpointpos, s);
         }
     }
 
@@ -64,6 +65,7 @@ public class MovingTargets : MonoBehaviour
         // Move the balloons back to their initial positions
         foreach(GameObject ob in obs)
         {
+            
             if(ob.tag == "b1")
                 ob.transform.position = posB1;
             else if(ob.tag == "b2")
@@ -76,34 +78,16 @@ public class MovingTargets : MonoBehaviour
                 ob.transform.position = posB5;
             else if(ob.tag == "b6")
                 ob.transform.position = posB6;
-        }
-    }
+                //increase counter here
+            popCounter++;
 
-    void spawnBalloons()
-    {
-        GameObject balloon1 = new GameObject();
-        GameObject balloon2 = new GameObject();
-        GameObject balloon3 = new GameObject();
-        GameObject balloon4 = new GameObject();
-        GameObject balloon5 = new GameObject();
-        GameObject balloon6 = new GameObject();
-        //private Sprite img;
-        //balloon1.AddComponent(typeof(Image));
-        //img = Resources.Load<Sprite>("Assets/Resources/balloon photo");
-        //balloon1.GetComponent<Image>().sprite = img;
-        /*GameObject[] spawnballoons;
-        for(int i = 0; i < 6; i++)
-        {
-            spawnballoons[i] = new GameObject();
-            spawnballoons[i].tag == "Balloon";
-        }*/
-        balloon1.transform.position = new Vector3(0,11,10);
-        balloon2.transform.position = new Vector3(11,11,10);
-        balloon3.transform.position = new Vector3(11,-11,10);
-        balloon4.transform.position = new Vector3(0,12,10);
-        balloon5.transform.position = new Vector3(-11,-11,10);
-        balloon6.transform.position = new Vector3(-11,11,10);
+        }
         
+        //if counter reaches 6, made a full contour switch scene
+        /*if(popCounter == 6)
+        {
+            SceneManager.Load("")
+        }*/
     }
 
     // This method will return the distance of the clicked balloon relative to centre
@@ -122,5 +106,3 @@ public class MovingTargets : MonoBehaviour
     }
 
 }
-
-
