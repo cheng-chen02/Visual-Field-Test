@@ -11,11 +11,11 @@ public class MovingTargets : MonoBehaviour
 
     // Initialising the initial positions of all the balloons
     Vector3 posB1 = new Vector3(-110,55,0);
-    Vector3 posB2 = new Vector3(110,55,10);
-    Vector3 posB3 = new Vector3(0,55,10);
-    Vector3 posB4 = new Vector3(-110,-55,10);
-    Vector3 posB5 = new Vector3(-110,-55,10);
-    Vector3 posB6 = new Vector3(0,-55,10);
+    Vector3 posB2 = new Vector3(0,55,10);
+    Vector3 posB3 = new Vector3(110,55,10);
+    Vector3 posB4 = new Vector3(110,-55,10);
+    Vector3 posB5 = new Vector3(0,-55,10);
+    Vector3 posB6 = new Vector3(-110,-55,10);
 
     // Start is called before the first frame update
     void Start()
