@@ -102,12 +102,31 @@ public class MovingTargets : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
         Plane plane = new Plane (Vector3.forward, transform.position);
         float dist = 0;
- 
+        Vector3 mousePos=Input.mousePosition;
+        GameObject fixpoint = GameObject.FindGameObjectWithTag("Fixation Point");
+        
+        Vector3 fixpointpos = fixpoint.transform.position;
+        
+        // float mousePosX=ray.transform.x- fixpointpos.x;
+        // float mousePosY=ray.transform.y- fixpointpos.y;
+        // Debug.Log(mousePosX);
+        // Debug.Log(mousePosY);
+        // Debug.Log(fixpointpos);
+        // Debug.Log(mousePos);
+
+        
+        
+        
         if (plane.Raycast(ray, out dist)) {
             Vector3 pos = ray.GetPoint(dist);
-            Debug.Log (pos);
-            float distance = Vector2.Distance (this.transform.position, pos);
-            Debug.Log (distance);
+        //    / Debug.Log (pos);
+            float x= pos.x-fixpointpos.x;
+            float y=pos.y-fixpointpos.y;
+            Debug.Log(x);
+            Debug.Log(y);
+            
+            float distance = Vector2.Distance (fixpointpos, pos);
+            Debug.Log(distance);
         }
     }
 
