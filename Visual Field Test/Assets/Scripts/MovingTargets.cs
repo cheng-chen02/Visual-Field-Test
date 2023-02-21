@@ -2,6 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using System.IO; 
+using System; 
+using System.Text; 
+
 public class MovingTargets : MonoBehaviour
 {
     private Vector3 m_pos;
@@ -123,11 +127,60 @@ public class MovingTargets : MonoBehaviour
             float x= pos.x-fixpointpos.x;
             float y=pos.y-fixpointpos.y;
             Debug.Log(x);
-            Debug.Log(y);
+            Debug.Log(y); 
+
+            writeCSV(x, y); //Write to a csv file 
             
             float distance = Vector2.Distance (fixpointpos, pos);
             Debug.Log(distance);
         }
-    }
+    } 
+
+     void readCSV() { 
+
+         //Loading the dataset from Unity's Resources folder 
+        var dataset = Resources.Load<TextAsset>("results"); 
+        //Splitting the dataset in the end of line 
+        var dataLines = dataset.text.Split('\n'); 
+        //Iterating through the split dataset in order to spli into rows 
+        for(int i = 0; i < dataLines.Length; i++) {
+            var data = dataLines[i].Split(',');
+            for(int d = 0; d < data.Length; d++) {
+                Debug.Log(data[d]); // this shows split sequential data that is column-first, then row 
+            }
+        }
+
+    } 
+
+      string getPath() 
+    { 
+
+        return Application.dataPath + "/results.csv"; 
+
+    } 
+
+    void writeCSV(float x, float y) { 
+
+        string filePath = getPath();
+        Debug.Log(getPath()); 
+ 
+        StreamWriter writer = new StreamWriter(filePath, true); 
+
+        // for (int i = 0; i < xValues.Count; i++)
+        // {
+ 
+            writer.Write(Convert.ToString(x));
+ 
+        // } 
+
+        // for (int j = 0; j < yValues.Count; j++)
+        // {
+ 
+            writer.Write("," + Convert.ToString(y) + "\n"); 
+        // } 
+
+        writer.Close(); 
+
+    } 
 
 }
