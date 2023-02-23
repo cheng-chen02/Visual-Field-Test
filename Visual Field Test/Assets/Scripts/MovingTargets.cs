@@ -13,7 +13,9 @@ public class MovingTargets : MonoBehaviour
     public bool Move = true;
 
     public float timer = 0;
-
+    public float unitysize;
+    public float unityx = 200;
+    public float unityy = 100;
     //counter for amount of balloons popped
     public int popCounter = 0;
     // Initialising the initial positions of all the balloons
@@ -99,7 +101,10 @@ public class MovingTargets : MonoBehaviour
             SceneManager.Load("")
         }*/
     }
-
+    void calcUnitySize()
+    {
+        unitysize = Mathf.Sqrt((unityx * unityx) + (unityy * unityy));
+    }
     // This method will return the distance of the clicked balloon relative to centre
     void distance() {
  
@@ -126,16 +131,22 @@ public class MovingTargets : MonoBehaviour
         //    / Debug.Log (pos);
             float x= pos.x-fixpointpos.x;
             float y=pos.y-fixpointpos.y;
-            Debug.Log(x);
-            Debug.Log(y); 
-
+            print("The x coordinate is :" +x);
+            print("The y coordinate is :"+y); 
+            print("The angle is" + angle(x,y));
             writeCSV(x, y); //Write to a csv file 
             
             float distance = Vector2.Distance (fixpointpos, pos);
-            Debug.Log(distance);
+            print("The distance between the points is :" + distance);
         }
     } 
-
+    float angle(float x, float y)
+    {
+        float angle = Mathf.Atan(y/x);
+        angle = Mathf.Abs(angle * (180/Mathf.PI));
+        return angle;
+    }
+    
      void readCSV() { 
 
          //Loading the dataset from Unity's Resources folder 
