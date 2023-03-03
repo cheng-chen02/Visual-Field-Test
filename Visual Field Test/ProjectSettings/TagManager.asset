@@ -12,6 +12,12 @@ TagManager:
   - b4
   - b5
   - b6
+  - c1
+  - c2
+  - c3
+  - c4
+  - c5
+  - c6
   layers:
   - Default
   - TransparentFX

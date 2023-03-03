@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using System.IO; 
 using System; 
 using System.Text; 
+using UnityEngine.SceneManagement;
 
 public class MovingTargets : MonoBehaviour
 {
@@ -17,7 +18,7 @@ public class MovingTargets : MonoBehaviour
     public float unityx = 200;
     public float unityy = 100;
     //counter for amount of balloons popped
-    public int popCounter = 0;
+    public int popCounter=0;
     // Initialising the initial positions of all the balloons
     Vector3 posB1 = new Vector3(-110,55,0);
     Vector3 posB2 = new Vector3(0,55,10);
@@ -25,15 +26,22 @@ public class MovingTargets : MonoBehaviour
     Vector3 posB4 = new Vector3(110,-55,10);
     Vector3 posB5 = new Vector3(0,-55,10);
     Vector3 posB6 = new Vector3(-110,-55,10);
-
+    public static List<Vector3> Clicked = new List<Vector3>();
 
     // Start is called before the first frame update
     void Start()
     {
+        
         Vector3 m_center = new Vector3(Screen.width / 2f, Screen.height / 2f, Camera.main.nearClipPlane);
 
         m_pos = Camera.main.ScreenToWorldPoint(m_center);
         m_pos.z = 0f;
+        string filePath = getPath();
+        Debug.Log(getPath()); 
+ 
+        StreamWriter writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
     }
 
     private void FixedUpdate()
@@ -53,22 +61,26 @@ public class MovingTargets : MonoBehaviour
     // This method will delete a clicked balloon, and turn it into a new fixation point. It also moves
     // all the other balloons back to their initial position
 
-    void OnMouseDown()
+    int OnMouseDown()
     {   // Create an array to hold all of the objects that currentl exist
         GameObject[] obs = (GameObject[]) UnityEngine.Object.FindObjectsOfType(typeof(GameObject));
-        
+        Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
+        Vector3 pos = ray.GetPoint(0);
         Move = false; // Set move to false to stop object from moving to center
-        distance(); // Get the distance when clicked, returns the clicked balloons distance in console
+        Clicked.Add(pos);  // Get the distance when clicked, returns the clicked balloons distance in console
+        distance();
+       
 
         // Make sure if user clicks fixation point, it does not get destroyed
         if(gameObject.tag == "Fixation Point")
-            return;
+            return 0;
 
         // Delete the previous fixation point
         foreach(GameObject ob in obs)
         {
             if(ob.tag == "Fixation Point")
                 Destroy(ob);
+                
         }
 
         gameObject.tag = "Fixation Point"; // Change the clicked balloon's tag, so it becomes the new fixation point
@@ -91,15 +103,25 @@ public class MovingTargets : MonoBehaviour
             else if(ob.tag == "b6")
                 ob.transform.position = posB6;
                 //increase counter here
-            popCounter++;
+           
 
         }
+         
         
         //if counter reaches 6, made a full contour switch scene
-        /*if(popCounter == 6)
+        if(Clicked.Count==6)
         {
-            SceneManager.Load("")
-        }*/
+            SceneManager.LoadScene("Contour");
+            Debug.Log("YEs");
+            
+            
+        }
+        foreach(Vector3 poss in Clicked){
+            Debug.Log(poss);
+        }
+        popCounter++;
+        Debug.Log(popCounter);
+        return popCounter;
     }
     void calcUnitySize()
     {
@@ -134,7 +156,7 @@ public class MovingTargets : MonoBehaviour
             print("The x coordinate is :" +x);
             print("The y coordinate is :"+y); 
             print("The angle is" + angle(x,y));
-            writeCSV(x, y); //Write to a csv file 
+            writeCSV(pos); //Write to a csv file 
             
             float distance = Vector2.Distance (fixpointpos, pos);
             print("The distance between the points is :" + distance);
@@ -147,30 +169,16 @@ public class MovingTargets : MonoBehaviour
         return angle;
     }
     
-     void readCSV() { 
-
-         //Loading the dataset from Unity's Resources folder 
-        var dataset = Resources.Load<TextAsset>("results"); 
-        //Splitting the dataset in the end of line 
-        var dataLines = dataset.text.Split('\n'); 
-        //Iterating through the split dataset in order to spli into rows 
-        for(int i = 0; i < dataLines.Length; i++) {
-            var data = dataLines[i].Split(',');
-            for(int d = 0; d < data.Length; d++) {
-                Debug.Log(data[d]); // this shows split sequential data that is column-first, then row 
-            }
-        }
-
-    } 
-
-      string getPath() 
+    
+        string getPath() 
     { 
 
-        return Application.dataPath + "/results.csv"; 
+        return Application.dataPath + "/Resources/results.csv"; 
 
     } 
+      
 
-    void writeCSV(float x, float y) { 
+    void writeCSV(Vector3 pos) { 
 
         string filePath = getPath();
         Debug.Log(getPath()); 
@@ -180,18 +188,23 @@ public class MovingTargets : MonoBehaviour
         // for (int i = 0; i < xValues.Count; i++)
         // {
  
-            writer.Write(Convert.ToString(x));
+            writer.Write(Convert.ToString(pos));
+            writer.Write("\n");
  
         // } 
 
         // for (int j = 0; j < yValues.Count; j++)
         // {
  
-            writer.Write("," + Convert.ToString(y) + "\n"); 
+          
         // } 
 
         writer.Close(); 
 
     } 
+    
+    
+        
+    }
 
-}
+

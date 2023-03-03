@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Game-Initial.unity
     guid: 582744234b2106646b0cd67872e556fa
+  - enabled: 1
+    path: Assets/Scenes/Contour.unity
+    guid: dbbf27063d3d95740b8348e5eb68c075
   m_configObjects: {}
