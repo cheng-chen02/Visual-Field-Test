@@ -12,6 +12,12 @@ TagManager:
   - b4
   - b5
   - b6
+  - b21
+  - b22
+  - b23
+  - b24
+  - b25
+  - b26
   layers:
   - Default
   - TransparentFX

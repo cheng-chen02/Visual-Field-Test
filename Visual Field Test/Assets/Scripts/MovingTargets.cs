@@ -18,13 +18,7 @@ public class MovingTargets : MonoBehaviour
     public float unityy = 100;
     //counter for amount of balloons popped
     public int popCounter = 0;
-    // Initialising the initial positions of all the balloons
-    Vector3 posB1 = new Vector3(-110,55,0);
-    Vector3 posB2 = new Vector3(0,55,10);
-    Vector3 posB3 = new Vector3(110,55,10);
-    Vector3 posB4 = new Vector3(110,-55,10);
-    Vector3 posB5 = new Vector3(0,-55,10);
-    Vector3 posB6 = new Vector3(-110,-55,10);
+    
 
 
     // Start is called before the first frame update
@@ -40,13 +34,11 @@ public class MovingTargets : MonoBehaviour
     {   //only move if balloon is not clicked
         //balloons move towards fixation point
         GameObject fixpoint = GameObject.FindGameObjectWithTag("Fixation Point");
-        
         Vector3 fixpointpos = fixpoint.transform.position;
         
-        if (Move == true){
+        if (Move == true) {
             float s = 0.002f;
             transform.position = Vector3.Lerp(transform.position, fixpointpos, s);
-
         }
     }
 
@@ -70,14 +62,29 @@ public class MovingTargets : MonoBehaviour
             if(ob.tag == "Fixation Point")
                 Destroy(ob);
         }
-
         gameObject.tag = "Fixation Point"; // Change the clicked balloon's tag, so it becomes the new fixation point
         gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint; // Change the clicked balloon's sprite to the fixation point sprite
+        gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,1.0f,1.0f); // Make sure opacity of fixation point is full
+        gameObject.transform.localScale = new Vector3(0.05f,0.1f,1.0f); // Make sure scale of fixation point stays the same
 
-        // Move the balloons back to their initial positions
+        // Move all the balloons back to their initial positions
+        resetPositionsC1(obs); 
+        resetPositionsC2(obs);
+        resetPositionsC3(obs);
+    }
+
+    // Move all the balloons back to their initial position, based on the contour, C1 means contour 1
+    void resetPositionsC1(GameObject[] obs) {
+        // Initialising the initial positions of all the balloons
+        Vector3 posB1 = new Vector3(-110,55,0);
+        Vector3 posB2 = new Vector3(0,55,10);
+        Vector3 posB3 = new Vector3(110,55,10);
+        Vector3 posB4 = new Vector3(110,-55,10);
+        Vector3 posB5 = new Vector3(0,-55,10);
+        Vector3 posB6 = new Vector3(-110,-55,10);
+
         foreach(GameObject ob in obs)
         {
-            
             if(ob.tag == "b1")
                 ob.transform.position = posB1;
             else if(ob.tag == "b2")
@@ -92,15 +99,67 @@ public class MovingTargets : MonoBehaviour
                 ob.transform.position = posB6;
                 //increase counter here
             popCounter++;
-
         }
-        
-        //if counter reaches 6, made a full contour switch scene
-        /*if(popCounter == 6)
-        {
-            SceneManager.Load("")
-        }*/
     }
+
+    // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
+    void resetPositionsC2(GameObject[] obs) {
+        // Initialising the initial positions of all the balloons
+        Vector3 posB1 = new Vector3(-130,75,10);
+        Vector3 posB2 = new Vector3(0,75,10);
+        Vector3 posB3 = new Vector3(130,75,10);
+        Vector3 posB4 = new Vector3(130,-75,10);
+        Vector3 posB5 = new Vector3(0,-75,10);
+        Vector3 posB6 = new Vector3(-130,-75,10);
+
+        foreach(GameObject ob in obs)
+        {
+            if(ob.tag == "b21")
+                ob.transform.position = posB1;
+            else if(ob.tag == "b22")
+                ob.transform.position = posB2;
+            else if(ob.tag == "b23")
+                ob.transform.position = posB3;
+            else if(ob.tag == "b24")
+                ob.transform.position = posB4;
+            else if(ob.tag == "b25")
+                ob.transform.position = posB5;
+            else if(ob.tag == "b26")
+                ob.transform.position = posB6;
+                //increase counter here
+            popCounter++;
+        }
+    }
+
+    // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
+    void resetPositionsC3(GameObject[] obs) {
+        // Initialising the initial positions of all the balloons
+        Vector3 posB1 = new Vector3(-150,95,10);
+        Vector3 posB2 = new Vector3(0,95,10);
+        Vector3 posB3 = new Vector3(150,95,10);
+        Vector3 posB4 = new Vector3(150,-95,10);
+        Vector3 posB5 = new Vector3(0,-95,10);
+        Vector3 posB6 = new Vector3(-150,-95,10);
+
+        foreach(GameObject ob in obs)
+        {
+            if(ob.tag == "b31")
+                ob.transform.position = posB1;
+            else if(ob.tag == "b32")
+                ob.transform.position = posB2;
+            else if(ob.tag == "b33")
+                ob.transform.position = posB3;
+            else if(ob.tag == "b34")
+                ob.transform.position = posB4;
+            else if(ob.tag == "b35")
+                ob.transform.position = posB5;
+            else if(ob.tag == "b36")
+                ob.transform.position = posB6;
+                //increase counter here
+            popCounter++;
+        }
+    }
+
     void calcUnitySize()
     {
         unitysize = Mathf.Sqrt((unityx * unityx) + (unityy * unityy));
@@ -122,9 +181,6 @@ public class MovingTargets : MonoBehaviour
         // Debug.Log(mousePosY);
         // Debug.Log(fixpointpos);
         // Debug.Log(mousePos);
-
-        
-        
         
         if (plane.Raycast(ray, out dist)) {
             Vector3 pos = ray.GetPoint(dist);
@@ -163,11 +219,9 @@ public class MovingTargets : MonoBehaviour
 
     } 
 
-      string getPath() 
+    string getPath() 
     { 
-
         return Application.dataPath + "/results.csv"; 
-
     } 
 
     void writeCSV(float x, float y) { 
