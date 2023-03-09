@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 
 public class MovingTargets : MonoBehaviour
 {
+    static int count;
     private Vector3 m_pos;
     public Sprite newFixPoint;
     public bool Move = true;
@@ -33,7 +34,7 @@ public class MovingTargets : MonoBehaviour
     {
         
         Vector3 m_center = new Vector3(Screen.width / 2f, Screen.height / 2f, Camera.main.nearClipPlane);
-
+        
         m_pos = Camera.main.ScreenToWorldPoint(m_center);
         m_pos.z = 0f;
         string filePath = getPath();
@@ -43,7 +44,9 @@ public class MovingTargets : MonoBehaviour
         writer.Write("");
         writer.Close();
     }
+    private void Update(){
 
+    }
     private void FixedUpdate()
     {   //only move if balloon is not clicked
         //balloons move towards fixation point
@@ -68,7 +71,7 @@ public class MovingTargets : MonoBehaviour
         Vector3 pos = ray.GetPoint(0);
         Move = false; // Set move to false to stop object from moving to center
         Clicked.Add(pos);  // Get the distance when clicked, returns the clicked balloons distance in console
-        distance();
+        distance(gameObject.tag);
        
 
         // Make sure if user clicks fixation point, it does not get destroyed
@@ -128,7 +131,7 @@ public class MovingTargets : MonoBehaviour
         unitysize = Mathf.Sqrt((unityx * unityx) + (unityy * unityy));
     }
     // This method will return the distance of the clicked balloon relative to centre
-    void distance() {
+    void distance(string gameTag) {
  
         Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
         Plane plane = new Plane (Vector3.forward, transform.position);
@@ -156,7 +159,9 @@ public class MovingTargets : MonoBehaviour
             print("The x coordinate is :" +x);
             print("The y coordinate is :"+y); 
             print("The angle is" + angle(x,y));
-            writeCSV(pos); //Write to a csv file 
+            writeCSV(pos,gameTag); //Write to a csv file 
+            count++;
+            Debug.Log("This is the count returned: "+count);
             
             float distance = Vector2.Distance (fixpointpos, pos);
             print("The distance between the points is :" + distance);
@@ -178,7 +183,7 @@ public class MovingTargets : MonoBehaviour
     } 
       
 
-    void writeCSV(Vector3 pos) { 
+    void writeCSV(Vector3 pos, string gameTag) { 
 
         string filePath = getPath();
         Debug.Log(getPath()); 
@@ -189,8 +194,29 @@ public class MovingTargets : MonoBehaviour
         // {
  
             writer.Write(Convert.ToString(pos));
+            writer.Write(",");
+            if (gameTag=="b1"){
+                writer.Write("0");
+            } else if (gameTag=="b2"){
+                writer.Write("1");
+            }
+            else if (gameTag=="b3"){
+                writer.Write("2");
+            }
+            else if (gameTag=="b4"){
+                writer.Write("3");
+            }
+            else if (gameTag=="b5"){
+                writer.Write("4");
+            }
+            else if (gameTag=="b6"){
+                writer.Write("5");
+            }
+            
             writer.Write("\n");
- 
+            
+            Debug.Log("This is count: "+count);
+            
         // } 
 
         // for (int j = 0; j < yValues.Count; j++)
@@ -200,11 +226,11 @@ public class MovingTargets : MonoBehaviour
         // } 
 
         writer.Close(); 
-
+        
     } 
     
     
         
-    }
+}
 
 
