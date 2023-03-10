@@ -39,9 +39,7 @@ public class MovingTargets : MonoBehaviour
         writer.Write("");
         writer.Close();
     }
-    private void Update(){
-
-    }
+    
     private void FixedUpdate()
     {   //only move if balloon is not clicked
         //balloons move towards fixation point
@@ -57,7 +55,7 @@ public class MovingTargets : MonoBehaviour
     // This method will delete a clicked balloon, and turn it into a new fixation point. It also moves
     // all the other balloons back to their initial position
 
-    int OnMouseDown()
+    void OnMouseDown()
     {   // Create an array to hold all of the objects that currentl exist
         GameObject[] obs = (GameObject[]) UnityEngine.Object.FindObjectsOfType(typeof(GameObject));
         Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
@@ -69,7 +67,7 @@ public class MovingTargets : MonoBehaviour
 
         // Make sure if user clicks fixation point, it does not get destroyed
         if(gameObject.tag == "Fixation Point")
-            return 0;
+            return;
 
         // Delete the previous fixation point
         foreach(GameObject ob in obs)
@@ -120,19 +118,15 @@ public class MovingTargets : MonoBehaviour
          
         
         //if counter reaches 6, made a full contour switch scene
-        if(Clicked.Count==6)
+        if(Clicked.Count==18)
         {
             SceneManager.LoadScene("Contour");
             Debug.Log("YEs");
             
             
         }
-        foreach(Vector3 poss in Clicked){
-            Debug.Log(poss);
-        }
-        popCounter++;
-        Debug.Log(popCounter);
-        return popCounter;
+        
+        
     }
 
     // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
