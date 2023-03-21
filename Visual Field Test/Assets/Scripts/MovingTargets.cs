@@ -38,6 +38,19 @@ public class MovingTargets : MonoBehaviour
         StreamWriter writer = new StreamWriter(filePath, false);
         writer.Write("");
         writer.Close();
+        filePath = Application.dataPath +"/results1.csv";
+        writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+         filePath = Application.dataPath +"/results2.csv";
+         writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+         filePath = Application.dataPath +"/results3.csv";
+        writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+
     }
     
     private void FixedUpdate()
@@ -62,9 +75,9 @@ public class MovingTargets : MonoBehaviour
         Vector3 pos = ray.GetPoint(0);
         Move = false; // Set move to false to stop object from moving to center
         Clicked.Add(pos);  // Get the distance when clicked, returns the clicked balloons distance in console
-        distance(gameObject.tag);
+        distance();
        
-
+        string tag=gameObject.tag;
         // Make sure if user clicks fixation point, it does not get destroyed
         if(gameObject.tag == "Fixation Point")
             return;
@@ -82,13 +95,13 @@ public class MovingTargets : MonoBehaviour
         gameObject.transform.localScale = new Vector3(0.05f,0.1f,1.0f); // Make sure scale of fixation point stays the same
 
         // Move all the balloons back to their initial positions
-        resetPositionsC1(obs); 
-        resetPositionsC2(obs);
-        resetPositionsC3(obs);
+        resetPositionsC1(obs,pos, tag); 
+        resetPositionsC2(obs,pos, tag);
+        resetPositionsC3(obs,pos, tag);
     }
 
     // Move all the balloons back to their initial position, based on the contour, C1 means contour 1
-    void resetPositionsC1(GameObject[] obs) {
+    void resetPositionsC1(GameObject[] obs, Vector3 pos, string gameTag) {
         // Initialising the initial positions of all the balloons
         Vector3 posB1 = new Vector3(-110,55,0);
         Vector3 posB2 = new Vector3(0,55,10);
@@ -96,25 +109,62 @@ public class MovingTargets : MonoBehaviour
         Vector3 posB4 = new Vector3(110,-55,10);
         Vector3 posB5 = new Vector3(0,-55,10);
         Vector3 posB6 = new Vector3(-110,-55,10);
-
+         //Write to a csv file 
         foreach(GameObject ob in obs)
         {
-            if(ob.tag == "b1")
+            Debug.Log(gameTag);
+            Debug.Log(ob.tag);
+            if(ob.tag == "b1"){
+                
                 ob.transform.position = posB1;
-            else if(ob.tag == "b2")
+                
+            }
+            else if(ob.tag == "b2"){
+                
                 ob.transform.position = posB2;
-            else if(ob.tag == "b3")
+            }
+            else if(ob.tag == "b3"){
+                
                 ob.transform.position = posB3;
-            else if(ob.tag == "b4")
+            }
+            else if(ob.tag == "b4"){
+                
                 ob.transform.position = posB4;
-            else if(ob.tag == "b5")
+            }
+            else if(ob.tag == "b5"){
+                Debug.Log("This is"+ob.tag);
+                Debug.Log("Game tag"+gameTag);
+                
                 ob.transform.position = posB5;
-            else if(ob.tag == "b6")
+            }
+            else if(ob.tag == "b6"){
+                
                 ob.transform.position = posB6;
+            } 
                 //increase counter here
            
 
         }
+        switch(gameTag){
+            case "b1":
+                writeCSV(pos,gameTag,1);
+                break;
+            case "b2":
+                writeCSV(pos,gameTag,1);
+                break;
+            case "b3":
+                writeCSV(pos,gameTag,1);
+                break;
+            case "b4":
+                writeCSV(pos,gameTag,1);
+                break;
+            case "b5":
+                writeCSV(pos,gameTag,1);
+                break;
+            case "b6":
+                writeCSV(pos,gameTag,1);
+                break;
+           }
          
         
         //if counter reaches 6, made a full contour switch scene
@@ -130,7 +180,7 @@ public class MovingTargets : MonoBehaviour
     }
 
     // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
-    void resetPositionsC2(GameObject[] obs) {
+    void resetPositionsC2(GameObject[] obs,Vector3 pos, string gameTag) {
         // Initialising the initial positions of all the balloons
         Vector3 posB1 = new Vector3(-130,75,10);
         Vector3 posB2 = new Vector3(0,75,10);
@@ -138,28 +188,72 @@ public class MovingTargets : MonoBehaviour
         Vector3 posB4 = new Vector3(130,-75,10);
         Vector3 posB5 = new Vector3(0,-75,10);
         Vector3 posB6 = new Vector3(-130,-75,10);
-
+        
         foreach(GameObject ob in obs)
         {
-            if(ob.tag == "b21")
+            if(ob.tag == "b21"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,2);
+                }
                 ob.transform.position = posB1;
-            else if(ob.tag == "b22")
+            }
+            else if(ob.tag == "b22"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,2);
+                }
                 ob.transform.position = posB2;
-            else if(ob.tag == "b23")
+            }
+            else if(ob.tag == "b23"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,2);
+                }
                 ob.transform.position = posB3;
-            else if(ob.tag == "b24")
+            }
+            else if(ob.tag == "b24"){
+               if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,2);
+                }
                 ob.transform.position = posB4;
-            else if(ob.tag == "b25")
+            }
+            else if(ob.tag == "b25"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,2);
+                }
                 ob.transform.position = posB5;
-            else if(ob.tag == "b26")
+            }
+            else if(ob.tag == "b26"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,2);
+                }
                 ob.transform.position = posB6;
+            }
                 //increase counter here
             popCounter++;
         }
+         switch(gameTag){
+            case "b21":
+                writeCSV(pos,gameTag,2);
+                break;
+            case "b22":
+                writeCSV(pos,gameTag,2);
+                break;
+            case "b23":
+                writeCSV(pos,gameTag,2);
+                break;
+            case "b24":
+                writeCSV(pos,gameTag,2);
+                break;
+            case "b25":
+                writeCSV(pos,gameTag,2);
+                break;
+            case "b26":
+                writeCSV(pos,gameTag,2);
+                break;
+           }
     }
 
     // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
-    void resetPositionsC3(GameObject[] obs) {
+    void resetPositionsC3(GameObject[] obs, Vector3 pos, string gameTag) {
         // Initialising the initial positions of all the balloons
         Vector3 posB1 = new Vector3(-150,95,10);
         Vector3 posB2 = new Vector3(0,95,10);
@@ -167,24 +261,68 @@ public class MovingTargets : MonoBehaviour
         Vector3 posB4 = new Vector3(150,-95,10);
         Vector3 posB5 = new Vector3(0,-95,10);
         Vector3 posB6 = new Vector3(-150,-95,10);
-
+         //Write to a csv file 
         foreach(GameObject ob in obs)
         {
-            if(ob.tag == "b31")
+            if(ob.tag == "b31"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,3);
+                }
                 ob.transform.position = posB1;
-            else if(ob.tag == "b32")
+            }
+            else if(ob.tag == "b32"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,3);
+                }
                 ob.transform.position = posB2;
-            else if(ob.tag == "b33")
+            }
+            else if(ob.tag == "b33"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,3);
+                }
                 ob.transform.position = posB3;
-            else if(ob.tag == "b34")
+            }
+            else if(ob.tag == "b34"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,3);
+                }
                 ob.transform.position = posB4;
-            else if(ob.tag == "b35")
+            }
+            else if(ob.tag == "b35"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,3);
+                }
                 ob.transform.position = posB5;
-            else if(ob.tag == "b36")
+            }
+            else if(ob.tag == "b36"){
+                if (ob.tag==gameTag){
+                    writeCSV(pos,gameTag,3);
+                }
                 ob.transform.position = posB6;
+            }
                 //increase counter here
             popCounter++;
         }
+        switch(gameTag){
+            case "b31":
+                writeCSV(pos,gameTag,3);
+                break;
+            case "b32":
+                writeCSV(pos,gameTag,3);
+                break;
+            case "b33":
+                writeCSV(pos,gameTag,3);
+                break;
+            case "b34":
+                writeCSV(pos,gameTag,3);
+                break;
+            case "b35":
+                writeCSV(pos,gameTag,3);
+                break;
+            case "b36":
+                writeCSV(pos,gameTag,3);
+                break;
+           }
     }
 
     void calcUnitySize()
@@ -192,7 +330,7 @@ public class MovingTargets : MonoBehaviour
         unitysize = Mathf.Sqrt((unityx * unityx) + (unityy * unityy));
     }
     // This method will return the distance of the clicked balloon relative to centre
-    void distance(string gameTag) {
+    void distance() {
  
         Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
         Plane plane = new Plane (Vector3.forward, transform.position);
@@ -217,7 +355,7 @@ public class MovingTargets : MonoBehaviour
             print("The x coordinate is :" +x);
             print("The y coordinate is :"+y); 
             print("The angle is" + angle(x,y));
-            writeCSV(pos,gameTag); //Write to a csv file 
+            
             count++;
             Debug.Log("This is the count returned: "+count);
             
@@ -254,11 +392,17 @@ public class MovingTargets : MonoBehaviour
     } 
       
 
-    void writeCSV(Vector3 pos, string gameTag) { 
+    void writeCSV(Vector3 pos, string gameTag, int contour) { 
 
-        string filePath = getPath();
-        Debug.Log(getPath()); 
- 
+        string filePath=getPath();
+        Debug.Log(gameTag); 
+        if(contour==1){
+            filePath = Application.dataPath +"/results1.csv";
+        }else if(contour==2){
+            filePath = Application.dataPath +"/results2.csv";
+        }else if(contour ==3){
+            filePath = Application.dataPath +"/results3.csv";
+        }
         StreamWriter writer = new StreamWriter(filePath, true); 
 
         // for (int i = 0; i < xValues.Count; i++)
@@ -266,27 +410,27 @@ public class MovingTargets : MonoBehaviour
  
             writer.Write(Convert.ToString(pos));
             writer.Write(",");
-            if (gameTag=="b1"){
+            if (gameTag=="b1"||gameTag=="b21"||gameTag=="b31"){
                 writer.Write("0");
-            } else if (gameTag=="b2"){
+            } else if (gameTag=="b2"||gameTag=="b22"||gameTag=="b32"){
                 writer.Write("1");
             }
-            else if (gameTag=="b3"){
+            else if (gameTag=="b3"||gameTag=="b23"||gameTag=="b33"){
                 writer.Write("2");
             }
-            else if (gameTag=="b4"){
+            else if (gameTag=="b4"||gameTag=="b24"||gameTag=="b34"){
                 writer.Write("3");
             }
-            else if (gameTag=="b5"){
+            else if (gameTag=="b5"||gameTag=="b25"||gameTag=="b35"){
                 writer.Write("4");
             }
-            else if (gameTag=="b6"){
+            else if (gameTag=="b6"||gameTag=="b26"||gameTag=="b36"){
                 writer.Write("5");
             }
             
             writer.Write("\n");
             
-            Debug.Log("This is count: "+count);
+            Debug.Log("This is contour: "+contour);
             
         // } 
 
