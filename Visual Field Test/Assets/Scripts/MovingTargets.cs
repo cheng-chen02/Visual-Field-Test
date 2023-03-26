@@ -47,7 +47,7 @@ public class MovingTargets : MonoBehaviour
         Vector3 fixpointpos = fixpoint.transform.position;
         
         if (Move == true) {
-            float s = 0.002f;
+            float s = 0.02f;
             transform.position = Vector3.Lerp(transform.position, fixpointpos, s);
         }
     }
@@ -120,13 +120,15 @@ public class MovingTargets : MonoBehaviour
         //if counter reaches 6, made a full contour switch scene
         if(Clicked.Count==18)
         {
+            SceneManager.LoadScene("Test Other Eye");
+            Debug.Log("YEs");
+        }
+
+        if(Clicked.Count==36)
+        {
             SceneManager.LoadScene("Contour");
             Debug.Log("YEs");
-            
-            
         }
-        
-        
     }
 
     // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
