@@ -60,7 +60,7 @@ public class MovingTargets : MonoBehaviour
         Vector3 fixpointpos = fixpoint.transform.position;
         
         if (Move == true) {
-            float s = 0.02f;
+            float s = 0.002f;
             transform.position = Vector3.Lerp(transform.position, fixpointpos, s);
         }
     }
