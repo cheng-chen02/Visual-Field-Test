@@ -158,7 +158,7 @@ public class ContourGraph : MonoBehaviour
                 continue;
             }
             lineRenderer=i.GetComponent<LineRenderer>();
-            
+           
             foreach(GameObject j in dots){
                 if (i.tag=="c1"){
                     if(j.tag=="c2"){
