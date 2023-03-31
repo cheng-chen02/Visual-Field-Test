@@ -8,13 +8,19 @@ using System.Text.RegularExpressions;
 
 public class TestOtherEye : MonoBehaviour
 {
+	// variable for button
     public Button testOtherEye;
 
 	void Start () {
+
+		// add click listener to the function
 		testOtherEye.onClick.AddListener(TaskOnClick);
 	}
 
+	// function that handles button click
 	void TaskOnClick(){
+
+		// when clicked button go back to game initial to test the other eye
         SceneManager.LoadScene("Game-Initial");
     }
 }

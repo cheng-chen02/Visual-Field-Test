@@ -9,29 +9,33 @@ using UnityEngine.SceneManagement;
 
 public class MovingTargets : MonoBehaviour
 {
+    
     static int count;
     private Vector3 m_pos;
     public Sprite newFixPoint;
-    public bool Move = true;
 
-    public float timer = 0;
+    // boolean to check balloon movement
+    public bool move = true;
+
+    // variables for the distance 
     public float unitysize;
     public float unityx = 200;
     public float unityy = 100;
     //counter for amount of balloons popped
     public int popCounter=0;
-    // Initialising the initial positions of all the balloons
     
     public static List<Vector3> Clicked = new List<Vector3>();
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        // leave this commented just in case any bugs appear later on
+        /*
         Vector3 m_center = new Vector3(Screen.width / 2f, Screen.height / 2f, Camera.main.nearClipPlane);
         
         m_pos = Camera.main.ScreenToWorldPoint(m_center);
         m_pos.z = 0f;
+        */
         string filePath = getPath();
         Debug.Log(getPath()); 
  
@@ -59,7 +63,7 @@ public class MovingTargets : MonoBehaviour
         GameObject fixpoint = GameObject.FindGameObjectWithTag("Fixation Point");
         Vector3 fixpointpos = fixpoint.transform.position;
         
-        if (Move == true) {
+        if (move == true) {
             float s = 0.002f;
             transform.position = Vector3.Lerp(transform.position, fixpointpos, s);
         }
@@ -74,7 +78,7 @@ public class MovingTargets : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay (Input.mousePosition);
         Vector3 pos = ray.GetPoint(0);
         Vector3 fppos=new Vector3(0,0,0);
-        Move = false; // Set move to false to stop object from moving to center
+        move = false; // Set move to false to stop object from moving to center
         Clicked.Add(pos);  // Get the distance when clicked, returns the clicked balloons distance in console
         distance();
        
@@ -98,13 +102,13 @@ public class MovingTargets : MonoBehaviour
         gameObject.transform.localScale = new Vector3(0.05f,0.1f,1.0f); // Make sure scale of fixation point stays the same
         fppos=pos-fppos;
 
-        // Move all the balloons back to their initial positions
+        // move all the balloons back to their initial positions
         resetPositionsC1(obs,pos, tag,fppos); 
         resetPositionsC2(obs,pos, tag,fppos);
         resetPositionsC3(obs,pos, tag,fppos);
     }
 
-    // Move all the balloons back to their initial position, based on the contour, C1 means contour 1
+    // move all the balloons back to their initial position, based on the contour, C1 means contour 1
     void resetPositionsC1(GameObject[] obs, Vector3 pos, string gameTag, Vector3 fppos) {
         // Initialising the initial positions of all the balloons
         // Vector3 posB1 = new Vector3(-110,55,0)+pos;
@@ -119,11 +123,13 @@ public class MovingTargets : MonoBehaviour
         Vector3 posB4 = new Vector3(110,-55,10)+(new Vector3(0,0,0)+pos);
         Vector3 posB5 = new Vector3(0,-55,10)+(new Vector3(0,0,0)+pos);
         Vector3 posB6 = new Vector3(-110,-55,10)+(new Vector3(0,0,0)+pos);
-         //Write to a csv file 
+         
         foreach(GameObject ob in obs)
         {
             Debug.Log(gameTag);
             Debug.Log(ob.tag);
+
+            // check the balloon tag and reset its position
             if(ob.tag == "b1"){
                 
                 ob.transform.position = posB1;
@@ -150,10 +156,12 @@ public class MovingTargets : MonoBehaviour
                 
                 ob.transform.position = posB6;
             } 
-                //increase counter here
+                
            
 
         }
+
+        // Write to a csv file 
         switch(gameTag){
             case "b1":
                 writeCSV(fppos,gameTag,1);
@@ -176,21 +184,23 @@ public class MovingTargets : MonoBehaviour
            }
          
         
-        //if counter reaches 6, made a full contour switch scene
+        // if 18 balloons are clicked then first test is done 
         if(Clicked.Count==18)
         {
+            // load the scene for other eye
             SceneManager.LoadScene("Test Other Eye");
-            Debug.Log("YEs");
+            
         }
 
+        // if 36 balloons are clicked then game is finished
         if(Clicked.Count==36)
         {
             SceneManager.LoadScene("Contour");
-            Debug.Log("YEs");
+            
         }
     }
 
-    // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
+    // move all the balloons back to their initial position, based on the contour, C2 means contour 2
     void resetPositionsC2(GameObject[] obs,Vector3 pos, string gameTag,Vector3 fppos) {
         // Initialising the initial positions of all the balloons
         Vector3 posB1 = new Vector3(-140,85,10)+pos;
@@ -263,7 +273,7 @@ public class MovingTargets : MonoBehaviour
            }
     }
 
-    // Move all the balloons back to their initial position, based on the contour, C2 means contour 2
+    // move all the balloons back to their initial position, based on the contour, C2 means contour 2
     void resetPositionsC3(GameObject[] obs, Vector3 pos, string gameTag,Vector3 fppos) {
         // Initialising the initial positions of all the balloons
         Vector3 posB1 = new Vector3(-170,115,10)+pos;
@@ -335,7 +345,8 @@ public class MovingTargets : MonoBehaviour
                 break;
            }
     }
-
+    
+    // calculates the distance
     void calcUnitySize()
     {
         unitysize = Mathf.Sqrt((unityx * unityx) + (unityy * unityy));
@@ -374,6 +385,8 @@ public class MovingTargets : MonoBehaviour
             print("The distance between the points is :" + distance);
         }
     } 
+    
+    // calculate the angle balloons clicked
     float angle(float x, float y)
     {
         float angle = Mathf.Atan(y/x);
