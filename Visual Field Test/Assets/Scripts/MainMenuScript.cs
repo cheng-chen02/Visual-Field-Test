@@ -18,6 +18,10 @@ public class MainMenuScript : MonoBehaviour
     {
         SceneManager.LoadScene("SettingsMenu");
     }
+    public void GoDatabase()
+    {
+        SceneManager.LoadScene("Database Login");
+    }
     public void GoMainMenu()
     {
         SceneManager.LoadScene("MainMenu");

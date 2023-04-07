@@ -23,4 +23,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Test Other Eye.unity
     guid: 92769169ff2457d44b745f8c912edde5
+  - enabled: 1
+    path: Assets/Scenes/Database Login.unity
+    guid: dc56705d24725fc44b7ac540cc73ad48
+  - enabled: 1
+    path: Assets/Scenes/Database View.unity
+    guid: 88b158adf8fbcac4f9a8a44faee30c08
   m_configObjects: {}
