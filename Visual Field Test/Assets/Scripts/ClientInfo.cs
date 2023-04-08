@@ -6,16 +6,18 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using System.Text.RegularExpressions;
 
-public class Login : MonoBehaviour
+public class ClientInfo : MonoBehaviour
 {
     // button, input field and text varibles
-    public Button login;
+    public Button CheckDetails;
+    public Button Continue;
     public TMP_InputField fullName, dateOfBirth, eye;
-    public TMP_Text errorEye, errorDOB, errorName;
+    public TMP_Text errorEye, errorDOB, errorName, contMsg;
     
     // adds a click listener
 	void Start () {
-		login.onClick.AddListener(TaskOnClick);
+        Continue.enabled = false;
+		CheckDetails.onClick.AddListener(TaskOnClick);
 	}
 
     // function that handles button click
@@ -57,7 +59,13 @@ public class Login : MonoBehaviour
         }
         // if both input fields are correct, switch to main menu
         if(eyeCheck == true && dobCheck == true){
-            SceneManager.LoadScene("Main Menu");
+            Continue.enabled = true;
+            contMsg.text = "Press Continue";
+        }
+        else
+        {
+            Continue.enabled = false;
         }
     }
+    
 }

@@ -5,6 +5,7 @@ using Firebase;
 using Firebase.Database;
 using TMPro;
 using System;
+using UnityEngine.SceneManagement;
 
 public class RealtimeDatabase : MonoBehaviour
 {
@@ -28,6 +29,11 @@ public class RealtimeDatabase : MonoBehaviour
         
 
         reference.Child("client" + System.Guid.NewGuid()).SetRawJsonValueAsync(json);
+    }
+
+    public void moveToMain()
+    {
+        SceneManager.LoadScene("Main Menu");
     }
 
 
