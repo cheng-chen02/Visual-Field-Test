@@ -22,7 +22,8 @@ public class MovingTargets : MonoBehaviour
     public float unityx = 200;
     public float unityy = 100;
     //counter for amount of balloons popped
-    public int popCounter=0;
+    public int popCounter=0; 
+    private AudioSource audioS; 
     
     public static List<Vector3> Clicked = new List<Vector3>();
 
@@ -39,6 +40,9 @@ public class MovingTargets : MonoBehaviour
         string filePath = getPath();
         Debug.Log(getPath()); 
  
+        this.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,1.0f,this.GetComponent<SpriteRenderer>().color.a*OpacityScale.opacityNumber);
+        this.transform.localScale=new Vector3(this.transform.localScale.x*BalloonSize.scaleNumber,this.transform.localScale.y*BalloonSize.scaleNumber,this.transform.localScale.z*BalloonSize.scaleNumber);
+
         StreamWriter writer = new StreamWriter(filePath, false);
         writer.Write("");
         writer.Close();
@@ -56,7 +60,7 @@ public class MovingTargets : MonoBehaviour
         writer.Close();
 
     }
-    
+
     private void FixedUpdate()
     {   //only move if balloon is not clicked
         //balloons move towards fixation point
@@ -80,6 +84,9 @@ public class MovingTargets : MonoBehaviour
         Vector3 fppos=new Vector3(0,0,0);
         move = false; // Set move to false to stop object from moving to center
         Clicked.Add(pos);  // Get the distance when clicked, returns the clicked balloons distance in console
+        //get audio clip to be played when object is clicked 
+        audioS = GetComponent<AudioSource>(); 
+        audioS.Play(); 
         distance();
        
         string tag=gameObject.tag;

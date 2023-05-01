@@ -10,5 +10,5 @@ public class ClickInitial : MonoBehaviour
     {
         SceneManager.LoadScene("Game");
         
-    }
+    } 
 }
