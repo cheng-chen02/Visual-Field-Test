@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Contour.unity
     guid: dbbf27063d3d95740b8348e5eb68c075
   - enabled: 1
-    path: Assets/Scenes/Login Screen.unity
+    path: Assets/Scenes/ClientInfo.unity
     guid: 872d42e658a1ae94d87faf0bbd4bf0f9
   - enabled: 1
     path: Assets/Scenes/Test Other Eye.unity

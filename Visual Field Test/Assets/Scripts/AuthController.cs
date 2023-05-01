@@ -30,7 +30,8 @@ public class AuthController : MonoBehaviour
             if (task.IsCompleted)
             {
                 print("Login Successful");
-                SceneManager.LoadScene("Database View");
+                Application.OpenURL("https://console.firebase.google.com/project/visual-field-test-d464e/database/visual-field-test-d464e-default-rtdb/data");
+                SceneManager.LoadScene("ClientInfo");
             }
 
 
@@ -82,12 +83,6 @@ public class AuthController : MonoBehaviour
         msg = errorCode.ToString();
 
         print(msg);
-    }
-
-
-    public void BackButton()
-    {
-        SceneManager.LoadScene("Main Menu");
     }
     
 }
