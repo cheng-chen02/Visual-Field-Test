@@ -6,7 +6,7 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using System.Text.RegularExpressions;
 
-public class Login : MonoBehaviour
+public class ClientInfo : MonoBehaviour
 {
     // button, input field and text varibles
     public Button login;
