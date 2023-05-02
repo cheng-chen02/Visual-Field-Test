@@ -16,7 +16,7 @@ public class MainMenuScript : MonoBehaviour
     }
     public void GoSettingsMenu()
     {
-        SceneManager.LoadScene("SettingsMenu");
+        SceneManager.LoadScene("settings");
     }
     public void GoMainMenu()
     {

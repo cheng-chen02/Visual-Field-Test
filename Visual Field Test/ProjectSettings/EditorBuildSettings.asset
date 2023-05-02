@@ -27,6 +27,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Database Login.unity
     guid: dc56705d24725fc44b7ac540cc73ad48
   - enabled: 1
+    path: Assets/Scenes/Settings.unity
+    guid: ff9a7ae895bd545bd9d965b33b360ac2
+  - enabled: 1
     path: Assets/Scenes/Database View.unity
     guid: 88b158adf8fbcac4f9a8a44faee30c08
   m_configObjects: {}
