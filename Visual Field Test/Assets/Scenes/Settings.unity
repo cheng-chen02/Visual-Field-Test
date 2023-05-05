@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 69586190}
   - component: {fileID: 69586189}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Settings text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -150,7 +150,7 @@ RectTransform:
   m_GameObject: {fileID: 69586187}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.44193, y: 0.44193, z: 0.44193}
+  m_LocalScale: {x: 0.9270986, y: 0.9270986, z: 0.9270986}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1868255365}
@@ -158,8 +158,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -232.25629, y: 102.34372}
-  m_SizeDelta: {x: 868.91, y: 156.339}
+  m_AnchoredPosition: {x: -361, y: 297}
+  m_SizeDelta: {x: 1366.9099, y: 245.9418}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &69586189
 MonoBehaviour:
@@ -208,8 +208,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 100
+  m_fontSizeBase: 100
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -649,7 +649,7 @@ RectTransform:
   m_GameObject: {fileID: 400803087}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.12939, y: 1.12939, z: 1.12939}
+  m_LocalScale: {x: 2.4271722, y: 2.4271722, z: 2.4271722}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 356965182}
@@ -658,7 +658,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -243.77, y: -95}
+  m_AnchoredPosition: {x: -385, y: -200}
   m_SizeDelta: {x: 111.4896, y: 27.305}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &400803089
@@ -819,7 +819,7 @@ RectTransform:
   m_GameObject: {fileID: 716144454}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.4408, y: 2.4408, z: 2.4408}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 223947546}
@@ -830,7 +830,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -248, y: -42}
+  m_AnchoredPosition: {x: -371, y: -93}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &716144456
@@ -985,7 +985,7 @@ GameObject:
   - component: {fileID: 1260296047}
   - component: {fileID: 1260296046}
   m_Layer: 5
-  m_Name: Text (TMP) (2)
+  m_Name: Balloon size text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1000,7 +1000,7 @@ RectTransform:
   m_GameObject: {fileID: 1260296044}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.12939, y: 1.12939, z: 1.12939}
+  m_LocalScale: {x: 4.064449, y: 4.064449, z: 4.064449}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1868255365}
@@ -1008,8 +1008,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -243.77, y: 32.318}
-  m_SizeDelta: {x: -696.967, y: -436.8646}
+  m_AnchoredPosition: {x: -382, y: 131}
+  m_SizeDelta: {x: -1814.7891, y: -1041.449}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1260296046
 MonoBehaviour:
@@ -1094,7 +1094,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -7.8570023, w: 15.713993}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1240,7 +1240,7 @@ RectTransform:
   m_GameObject: {fileID: 1430772872}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.4408, y: 2.4408, z: 2.4408}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 70032725}
@@ -1251,7 +1251,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -243.77, y: 10}
+  m_AnchoredPosition: {x: -376, y: 89}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1430772874
@@ -1632,8 +1632,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 2.2096558, y: 0}
-  m_SizeDelta: {x: 1071.5, y: 501.33826}
+  m_AnchoredPosition: {x: 0.0028686523, y: -0.00012207031}
+  m_SizeDelta: {x: 2424.6, y: 1363.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1913519490
 MonoBehaviour:
@@ -1761,7 +1761,7 @@ GameObject:
   - component: {fileID: 1922342067}
   - component: {fileID: 1922342066}
   m_Layer: 5
-  m_Name: Text (TMP) (1)
+  m_Name: Balloon opacity text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1776,7 +1776,7 @@ RectTransform:
   m_GameObject: {fileID: 1922342064}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.12939, y: 1.12939, z: 1.12939}
+  m_LocalScale: {x: 4.064449, y: 4.064449, z: 4.064449}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1868255365}
@@ -1784,8 +1784,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -243.77, y: -26}
-  m_SizeDelta: {x: -696.967, y: -436.8646}
+  m_AnchoredPosition: {x: -402, y: 16}
+  m_SizeDelta: {x: -1823.3508, y: -1042.6348}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1922342066
 MonoBehaviour:
@@ -1870,7 +1870,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -16.100397, y: 16.499704, z: -42.781113, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

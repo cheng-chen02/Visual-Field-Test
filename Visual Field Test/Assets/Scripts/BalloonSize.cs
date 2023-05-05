@@ -7,7 +7,7 @@ public class BalloonSize : MonoBehaviour
 {
     public Slider _slider;
 
-    public static float scaleNumber;
+    public static float scaleNumber = 1;
     
     
     // Update is called once per frame
