@@ -216,7 +216,7 @@ public class MovingTargets : MonoBehaviour
         Vector3 posB4 = new Vector3(140,-85,10)+pos;
         Vector3 posB5 = new Vector3(0,-85,10)+pos;
         Vector3 posB6 = new Vector3(-140,-85,10)+pos;
-        
+        //check tag write to CSV and reset their positions back
         foreach(GameObject ob in obs)
         {
             if(ob.tag == "b21"){
@@ -289,7 +289,7 @@ public class MovingTargets : MonoBehaviour
         Vector3 posB4 = new Vector3(170,-115,10)+pos;
         Vector3 posB5 = new Vector3(0,-115,10)+pos;
         Vector3 posB6 = new Vector3(-170,-115,10)+pos;
-         //Write to a csv file 
+         //Write to a CSV file and reset their positions
         foreach(GameObject ob in obs)
         {
             if(ob.tag == "b31"){
