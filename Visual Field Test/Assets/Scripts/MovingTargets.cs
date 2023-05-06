@@ -43,21 +43,7 @@ public class MovingTargets : MonoBehaviour
         this.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,1.0f,this.GetComponent<SpriteRenderer>().color.a*OpacityScale.opacityNumber);
         this.transform.localScale=new Vector3(this.transform.localScale.x*BalloonSize.scaleNumber,this.transform.localScale.y*BalloonSize.scaleNumber,this.transform.localScale.z*BalloonSize.scaleNumber);
 
-        StreamWriter writer = new StreamWriter(filePath, false);
-        writer.Write("");
-        writer.Close();
-        filePath = Application.dataPath +"/results1.csv";
-        writer = new StreamWriter(filePath, false);
-        writer.Write("");
-        writer.Close();
-         filePath = Application.dataPath +"/results2.csv";
-         writer = new StreamWriter(filePath, false);
-        writer.Write("");
-        writer.Close();
-         filePath = Application.dataPath +"/results3.csv";
-        writer = new StreamWriter(filePath, false);
-        writer.Write("");
-        writer.Close();
+       
 
     }
 
@@ -103,6 +89,7 @@ public class MovingTargets : MonoBehaviour
             }
                 
         }
+        Debug.Log(ClientInfo.eyeField);
         gameObject.tag = "Fixation Point"; // Change the clicked balloon's tag, so it becomes the new fixation point
         gameObject.GetComponent<SpriteRenderer>().sprite = newFixPoint; // Change the clicked balloon's sprite to the fixation point sprite
         gameObject.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,1.0f,1.0f); // Make sure opacity of fixation point is full
@@ -169,6 +156,7 @@ public class MovingTargets : MonoBehaviour
         }
 
         // Write to a csv file 
+        if (ClientInfo.eyeField=="R"){
         switch(gameTag){
             case "b1":
                 writeCSV(fppos,gameTag,1);
@@ -189,7 +177,28 @@ public class MovingTargets : MonoBehaviour
                 writeCSV(fppos,gameTag,1);
                 break;
            }
-         
+        }else if(ClientInfo.eyeField=="L"){
+            switch(gameTag){
+            case "b1":
+                writeCSV(fppos,gameTag,4);
+                break;
+            case "b2":
+                writeCSV(fppos,gameTag,4);
+                break;
+            case "b3":
+                writeCSV(fppos,gameTag,4);
+                break;
+            case "b4":
+                writeCSV(fppos,gameTag,4);
+                break;
+            case "b5":
+                writeCSV(fppos,gameTag,4);
+                break;
+            case "b6":
+                writeCSV(fppos,gameTag,4);
+                break;
+           }
+        }
         
         // if 18 balloons are clicked then first test is done 
         if(Clicked.Count==18)
@@ -220,44 +229,33 @@ public class MovingTargets : MonoBehaviour
         foreach(GameObject ob in obs)
         {
             if(ob.tag == "b21"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,2);
-                }
+                
                 ob.transform.position = posB1;
             }
             else if(ob.tag == "b22"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,2);
-                }
+                
                 ob.transform.position = posB2;
             }
             else if(ob.tag == "b23"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,2);
-                }
+                
                 ob.transform.position = posB3;
             }
             else if(ob.tag == "b24"){
-               if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,2);
-                }
+               
                 ob.transform.position = posB4;
             }
             else if(ob.tag == "b25"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,2);
-                }
+                
                 ob.transform.position = posB5;
             }
             else if(ob.tag == "b26"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,2);
-                }
+                
                 ob.transform.position = posB6;
             }
                 //increase counter here
             popCounter++;
         }
+        if(ClientInfo.eyeField=="R"){
          switch(gameTag){
             case "b21":
                 writeCSV(fppos,gameTag,2);
@@ -278,6 +276,28 @@ public class MovingTargets : MonoBehaviour
                 writeCSV(fppos,gameTag,2);
                 break;
            }
+        }else if (ClientInfo.eyeField=="L"){
+            switch(gameTag){
+            case "b21":
+                writeCSV(fppos,gameTag,5);
+                break;
+            case "b22":
+                writeCSV(fppos,gameTag,5);
+                break;
+            case "b23":
+                writeCSV(fppos,gameTag,5);
+                break;
+            case "b24":
+                writeCSV(fppos,gameTag,5);
+                break;
+            case "b25":
+                writeCSV(fppos,gameTag,5);
+                break;
+            case "b26":
+                writeCSV(fppos,gameTag,5);
+                break;
+           }
+        }
     }
 
     // move all the balloons back to their initial position, based on the contour, C2 means contour 2
@@ -293,44 +313,33 @@ public class MovingTargets : MonoBehaviour
         foreach(GameObject ob in obs)
         {
             if(ob.tag == "b31"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,3);
-                }
+                
                 ob.transform.position = posB1;
             }
             else if(ob.tag == "b32"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,3);
-                }
+                
                 ob.transform.position = posB2;
             }
             else if(ob.tag == "b33"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,3);
-                }
+                
                 ob.transform.position = posB3;
             }
             else if(ob.tag == "b34"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,3);
-                }
+                
                 ob.transform.position = posB4;
             }
             else if(ob.tag == "b35"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,3);
-                }
+                
                 ob.transform.position = posB5;
             }
             else if(ob.tag == "b36"){
-                if (ob.tag==gameTag){
-                    writeCSV(fppos,gameTag,3);
-                }
+                
                 ob.transform.position = posB6;
             }
                 //increase counter here
             popCounter++;
         }
+        if (ClientInfo.eyeField=="R"){
         switch(gameTag){
             case "b31":
                 writeCSV(fppos,gameTag,3);
@@ -351,6 +360,28 @@ public class MovingTargets : MonoBehaviour
                 writeCSV(fppos,gameTag,3);
                 break;
            }
+        }else if(ClientInfo.eyeField=="L"){
+            switch(gameTag){
+            case "b31":
+                writeCSV(fppos,gameTag,6);
+                break;
+            case "b32":
+                writeCSV(fppos,gameTag,6);
+                break;
+            case "b33":
+                writeCSV(fppos,gameTag,6);
+                break;
+            case "b34":
+                writeCSV(fppos,gameTag,6);
+                break;
+            case "b35":
+                writeCSV(fppos,gameTag,6);
+                break;
+            case "b36":
+                writeCSV(fppos,gameTag,6);
+                break;
+           }
+        }
     }
     
     // calculates the distance
@@ -433,6 +464,27 @@ public class MovingTargets : MonoBehaviour
             filePath = Application.dataPath +"/results2.csv";
         }else if(contour ==3){
             filePath = Application.dataPath +"/results3.csv";
+        }else 
+
+        switch(contour){
+            case 1:
+                filePath = Application.dataPath +"/results1.csv";
+                break;
+            case 2:
+                filePath = Application.dataPath +"/results2.csv";
+                break;
+            case 3:
+                filePath = Application.dataPath +"/results3.csv";
+                break;
+            case 4:
+                filePath = Application.dataPath +"/results4.csv";
+                break;
+            case 5:
+                filePath = Application.dataPath +"/results5.csv";
+                break;
+            case 6:
+                filePath = Application.dataPath +"/results6.csv";
+                break;
         }
         StreamWriter writer = new StreamWriter(filePath, true); 
 

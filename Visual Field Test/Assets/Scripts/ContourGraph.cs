@@ -40,6 +40,7 @@ public class ContourGraph : MonoBehaviour
                 dataLines = File.ReadAllLines(Application.dataPath + "/results3.csv");
                 break;
         }
+        
         //Iterating through the split dataset in order to spli into rows 
         
         for(int q = 0; q < 6;q++){

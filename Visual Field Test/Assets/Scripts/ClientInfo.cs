@@ -5,6 +5,9 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 using System.Text.RegularExpressions;
+using System.IO; 
+using System; 
+using System.Text; 
 
 public class ClientInfo : MonoBehaviour
 {
@@ -12,12 +15,41 @@ public class ClientInfo : MonoBehaviour
     public Button CheckDetails;
     public Button Continue;
     public TMP_InputField fullName, dateOfBirth, eye;
+    public static string eyeField;
     public TMP_Text errorEye, errorDOB, errorName, contMsg;
     
     // adds a click listener
 	void Start () {
+        string filePath = getPath();
         Continue.enabled = false;
 		CheckDetails.onClick.AddListener(TaskOnClick);
+         StreamWriter writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+        filePath = Application.dataPath +"/results1.csv";
+        writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+         filePath = Application.dataPath +"/results2.csv";
+         writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+         filePath = Application.dataPath +"/results3.csv";
+        writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+         filePath = Application.dataPath +"/results4.csv";
+        writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+         filePath = Application.dataPath +"/results5.csv";
+        writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
+         filePath = Application.dataPath +"/results6.csv";
+        writer = new StreamWriter(filePath, false);
+        writer.Write("");
+        writer.Close();
 	}
 
     // function that handles button click
@@ -35,6 +67,7 @@ public class ClientInfo : MonoBehaviour
 
             // remove the error message
             errorEye.text = "";
+            eyeField=eye.text;
         }
         else{
 
@@ -67,5 +100,11 @@ public class ClientInfo : MonoBehaviour
             Continue.enabled = false;
         }
     }
+    
+    string getPath() 
+    { 
+        return Application.dataPath + "/results.csv"; 
+    } 
+      
     
 }
