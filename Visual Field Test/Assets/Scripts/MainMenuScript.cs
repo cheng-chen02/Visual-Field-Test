@@ -3,13 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
+//This class lets us change scene depending on which button was pressed
 public class MainMenuScript : MonoBehaviour
 {
+    //Each function is assigned to a button on the main menu screen
     public void PlayButton()
     {
-        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); Before was used
         SceneManager.LoadScene("Game-Initial");
     }
+
+    //This function will end the program
     public void ExitButton()
     {
         UnityEditor.EditorApplication.isPlaying = false;

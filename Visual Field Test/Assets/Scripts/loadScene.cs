@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class loadScene : MonoBehaviour
 {
-    // Start is called before the first frame update
+    // When the back button is pressed it will load up the main menu scene
     public void goBack(){ 
         SceneManager.LoadScene("Main Menu");
     }

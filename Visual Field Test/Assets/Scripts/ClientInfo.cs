@@ -64,6 +64,7 @@ public class ClientInfo : MonoBehaviour
         }
         else
         {
+            //The continue button will be enabled when all the client info have been inputted
             Continue.enabled = false;
         }
     }
