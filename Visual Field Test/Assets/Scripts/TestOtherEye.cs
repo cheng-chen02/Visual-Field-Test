@@ -21,6 +21,13 @@ public class TestOtherEye : MonoBehaviour
 	void TaskOnClick(){
 
 		// when clicked button go back to game initial to test the other eye
-        SceneManager.LoadScene("Game-Initial");
+        
+		if (ClientInfo.eyeField=="L"){
+			ClientInfo.eyeField="R";
+		SceneManager.LoadScene("Game-Initial");
+		} else if (ClientInfo.eyeField=="R"){
+			ClientInfo.eyeField="L";
+			SceneManager.LoadScene("Game-Initial");
+		}
     }
 }
