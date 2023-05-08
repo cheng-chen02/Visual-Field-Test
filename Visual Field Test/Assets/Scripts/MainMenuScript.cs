@@ -20,7 +20,7 @@ public class MainMenuScript : MonoBehaviour
     }
     public void GoSettingsMenu()
     {
-        SceneManager.LoadScene("settings");
+        SceneManager.LoadScene("settingspage");
     }
     public void GoMainMenu()
     {
