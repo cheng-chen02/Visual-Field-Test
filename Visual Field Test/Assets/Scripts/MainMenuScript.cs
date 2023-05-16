@@ -10,7 +10,7 @@ public class MainMenuScript : MonoBehaviour
     //Each function is assigned to a button on the main menu screen
     public void PlayButton()
     {
-        SceneManager.LoadScene("Game-Initial");
+        SceneManager.LoadScene("Range");
     }
 
     //This function will end the program
